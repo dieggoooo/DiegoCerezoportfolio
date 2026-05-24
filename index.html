@@ -121,8 +121,8 @@
   .pill {
     position: fixed;
     top: 22px; left: 50%;
-    transform: translateX(-50%) translateY(-80px);
-    opacity: 0;
+    transform: translateX(-50%);
+    opacity: 1;
     z-index: 60;
     display: flex; align-items: center; gap: 4px;
     padding: 6px;
@@ -1294,19 +1294,7 @@
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // Pill nav show/hide
   const pill = document.getElementById('pill');
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    if (!state.stickyPill) return;
-    if (y < 60) {
-      pill.style.transform = 'translate(-50%, -80px)';
-      pill.style.opacity = '0';
-    } else {
-      pill.style.transform = 'translate(-50%, 0)';
-      pill.style.opacity = '1';
-    }
-  }, { passive: true });
 
   // Back to top
   const backTop = document.getElementById('back-top');

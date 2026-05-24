@@ -70,8 +70,8 @@
   .pill {
     position: fixed;
     top: 22px; left: 50%;
-    transform: translateX(-50%) translateY(-80px);
-    opacity: 0;
+    transform: translateX(-50%);
+    opacity: 1;
     z-index: 60;
     display: flex; align-items: center; gap: 4px;
     padding: 6px;
@@ -758,12 +758,6 @@
   apply();
 
   const pill = document.getElementById('pill');
-  window.addEventListener('scroll', () => {
-    if (!state.stickyPill) return;
-    const y = window.scrollY;
-    pill.style.transform = y < 60 ? 'translate(-50%, -80px)' : 'translate(-50%, 0)';
-    pill.style.opacity = y < 60 ? '0' : '1';
-  }, { passive: true });
 
   const io = new IntersectionObserver((entries) => {
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('on'); io.unobserve(en.target); } });
