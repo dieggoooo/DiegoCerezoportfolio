@@ -75,9 +75,11 @@
 .strip-item { flex: 0 0 auto; height: 380px; scroll-snap-align: start; background: var(--surface); padding: 28px; border-radius: var(--r-lg); }
 .strip-item img { height: 100%; width: auto; max-width: none; }
 .feat .case-img { width: auto; margin: 20px 0 0; border-radius: var(--r-sm); }
-.case-video { margin: 0; background: #F1F1F1; border-radius: var(--r-md); overflow: hidden; }
-.case-video video { display: block; width: 100%; height: auto; aspect-ratio: 840 / 1200; background: #F1F1F1; }
-.case-video figcaption { padding: 0 20px 18px; font-size: 14px; color: var(--ink-soft); text-align: center; }
+.case-video { background: #F1F1F1; overflow: hidden; }
+.case-video video { display: block; aspect-ratio: 840 / 1200; background: #F1F1F1; }
+.case-video--solo { width: var(--big); margin: 56px calc(50% - var(--big) / 2); border-radius: var(--r-lg); display: flex; justify-content: center; }
+.case-video--solo video { height: min(820px, 88vh); width: auto; max-width: 100%; }
+@media (max-width: 720px) { .case-video--solo video { height: auto; width: 100%; } }
 
 /* Quiet card family */
 .stat, .persp, .feat, .decision, .outcome, .pain, .research-stat,

@@ -86,6 +86,13 @@
         </ul>
       </div>
     </div>
+
+    <figure class="case-video case-video--solo reveal">
+      <video autoplay muted loop playsinline preload="metadata" width="840" height="1200" poster="img/cg-flow-03-galley-to-inventory-poster.webp" aria-label="Switching from a galley layout to the post-flight inventory, with stock level bars filling in">
+        <source src="video/cg-flow-03-galley-to-inventory.webm" type="video/webm">
+        <source src="video/cg-flow-03-galley-to-inventory.mp4" type="video/mp4">
+      </video>
+    </figure>
   </section>
 
   <!-- ═══════════ RESEARCH ═══════════ -->
@@ -125,6 +132,13 @@
     <div class="cs-section__body reveal">
       <p>I followed a full design process: research, IA, wireframes, high-fidelity design, build, and ship. Because I was both designer and developer, I could iterate on design and code simultaneously, testing real interactions on device rather than relying on static prototypes.</p>
     </div>
+
+    <figure class="case-video case-video--solo reveal">
+      <video autoplay muted loop playsinline preload="metadata" width="840" height="1200" poster="img/cg-flow-01-home-to-galley-map-poster.webp" aria-label="Tapping Map on the CrewGalley home screen to open the aircraft galley map">
+        <source src="video/cg-flow-01-home-to-galley-map.webm" type="video/webm">
+        <source src="video/cg-flow-01-home-to-galley-map.mp4" type="video/mp4">
+      </video>
+    </figure>
 
     <div class="process reveal">
       <div class="process__step"><span>User Interviews</span></div>
@@ -174,42 +188,6 @@
     </div>
   </section>
 
-  <!-- ═══════════ PROTOTYPE IN MOTION ═══════════ -->
-  <section class="cs-section wrap">
-    <div class="cs-section__label reveal">Final UI</div>
-    <h2 class="cs-section__title reveal">The app in motion.</h2>
-    <div class="img-grid img-grid--2 video-grid reveal">
-      <figure class="case-video">
-        <video autoplay muted loop playsinline preload="metadata" width="840" height="1200" poster="img/cg-flow-01-home-to-galley-map-poster.webp" aria-label="Tapping Map on the home screen opens the aircraft galley map">
-          <source src="video/cg-flow-01-home-to-galley-map.webm" type="video/webm">
-          <source src="video/cg-flow-01-home-to-galley-map.mp4" type="video/mp4">
-        </video>
-        <figcaption>Home to galley map</figcaption>
-      </figure>
-      <figure class="case-video">
-        <video autoplay muted loop playsinline preload="metadata" width="840" height="1200" poster="img/cg-flow-02-galley-map-to-galley-detail-poster.webp" aria-label="Tapping the 1F1C galley pushes in its storage layout">
-          <source src="video/cg-flow-02-galley-map-to-galley-detail.webm" type="video/webm">
-          <source src="video/cg-flow-02-galley-map-to-galley-detail.mp4" type="video/mp4">
-        </video>
-        <figcaption>Galley map to galley detail</figcaption>
-      </figure>
-      <figure class="case-video">
-        <video autoplay muted loop playsinline preload="metadata" width="840" height="1200" poster="img/cg-flow-03-galley-to-inventory-poster.webp" aria-label="Switching to Inventory, with stock level bars filling in">
-          <source src="video/cg-flow-03-galley-to-inventory.webm" type="video/webm">
-          <source src="video/cg-flow-03-galley-to-inventory.mp4" type="video/mp4">
-        </video>
-        <figcaption>Galley to post-flight inventory</figcaption>
-      </figure>
-      <figure class="case-video">
-        <video autoplay muted loop playsinline preload="metadata" width="840" height="1200" poster="img/cg-flow-04-inventory-to-update-sheet-poster.webp" aria-label="Opening an item sheet, updating quantities, and saving">
-          <source src="video/cg-flow-04-inventory-to-update-sheet.webm" type="video/webm">
-          <source src="video/cg-flow-04-inventory-to-update-sheet.mp4" type="video/mp4">
-        </video>
-        <figcaption>Updating levels by position</figcaption>
-      </figure>
-    </div>
-  </section>
-
   <!-- ═══════════ DESIGN DECISIONS ═══════════ -->
   <section class="cs-section wrap--narrow">
     <div class="cs-section__label reveal">Design Decisions</div>
@@ -220,10 +198,24 @@
       <p>The biggest challenge wasn't visual design. It was building for environments with zero connectivity. At 40,000 feet, there's no reliable internet. The app needed to function fully offline, queue changes locally, and sync gracefully when connectivity returned. This shaped every architectural decision: local state management, optimistic UI updates, and conflict resolution when offline edits collide with server state.</p>
     </div>
 
+    <figure class="case-video case-video--solo reveal">
+      <video autoplay muted loop playsinline preload="metadata" width="840" height="1200" poster="img/cg-flow-04-inventory-to-update-sheet-poster.webp" aria-label="Opening an inventory item, updating quantities by position, and saving">
+        <source src="video/cg-flow-04-inventory-to-update-sheet.webm" type="video/webm">
+        <source src="video/cg-flow-04-inventory-to-update-sheet.mp4" type="video/mp4">
+      </video>
+    </figure>
+
     <div class="decision reveal">
       <h4>Spatial UI over flat lists</h4>
       <p>Early wireframes used a traditional list-based inventory view. User interviews revealed that crew think spatially. "the cart in the forward left galley, top position." Switching to an interactive map as the primary navigation paradigm was a major design pivot that improved task completion speed dramatically.</p>
     </div>
+
+    <figure class="case-video case-video--solo reveal">
+      <video autoplay muted loop playsinline preload="metadata" width="840" height="1200" poster="img/cg-flow-02-galley-map-to-galley-detail-poster.webp" aria-label="Tapping the 1F1C galley on the map to open its storage position layout">
+        <source src="video/cg-flow-02-galley-map-to-galley-detail.webm" type="video/webm">
+        <source src="video/cg-flow-02-galley-map-to-galley-detail.mp4" type="video/mp4">
+      </video>
+    </figure>
 
     <div class="decision reveal">
       <h4>Multi-tenant architecture from day one</h4>
