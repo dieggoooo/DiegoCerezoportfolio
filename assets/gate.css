@@ -1,0 +1,55 @@
+/* Password screen. Loaded in <head> of every page, before anything else shows. */
+html.is-locked, html.is-locked body { overflow: hidden; }
+html.is-locked body > :not(.gate) { visibility: hidden; }
+
+.gate {
+  position: fixed; inset: 0; z-index: 200;
+  display: grid; grid-template-rows: 1fr auto;
+  background: #FCFCFC; color: #111;
+  font-family: "Geist", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: opacity .6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gate.is-out { opacity: 0; pointer-events: none; }
+.gate__col { align-self: center; justify-self: center; width: min(352px, calc(100vw - 48px)); }
+.gate__col > * { animation: gate-in .9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.gate__col > :nth-child(2) { animation-delay: .08s; }
+.gate__col > :nth-child(3) { animation-delay: .16s; }
+.gate__col > :nth-child(4) { animation-delay: .24s; }
+@keyframes gate-in { from { opacity: 0; transform: translateY(8px); filter: blur(3px); } }
+
+.gate__name { display: flex; align-items: center; gap: 10px; margin: 0 0 26px; font-family: "Shippori Mincho B1", Georgia, serif; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+.gate__name img { width: 20px; height: 20px; }
+.gate__p { display: block; margin: 0 0 26px; font-size: 17px; line-height: 1.45; color: #6B6B70; }
+.gate__p b { font-weight: 500; color: #111; }
+.gate__p sup { font-size: 10px; color: #A3A3A8; margin-left: 2px; }
+
+.gate__form .gate__p { margin-bottom: 14px; }
+.gate__field {
+  display: flex; align-items: center; gap: 6px; padding: 5px 5px 5px 16px;
+  background: #F1F1F2; border-radius: 999px; transition: box-shadow .2s;
+}
+.gate__field:focus-within { box-shadow: 0 0 0 2px #111; }
+.gate__field input {
+  flex: 1; min-width: 0; border: 0; background: none; outline: none;
+  font-family: inherit; font-size: 16px; line-height: 1.4; color: #111; padding: 8px 0;
+}
+.gate__field input::placeholder { color: #A3A3A8; }
+.gate__field button {
+  flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer;
+  background: #141414; color: #fff; font-family: inherit; font-size: 17px; font-weight: 500;
+}
+.gate__error { min-height: 20px; margin: 10px 0 0 16px; font-size: 14px; color: #B42318; }
+.shake { animation: shake .4s ease; }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+.gate__base {
+  display: flex; justify-content: space-between; gap: 16px;
+  width: min(352px, calc(100vw - 48px)); justify-self: center;
+  padding: 0 0 36px; font-size: 15px; color: #A3A3A8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate__col > *, .shake { animation: none; }
+  .gate { transition: none; }
+}

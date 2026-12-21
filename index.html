@@ -1,187 +1,137 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Temporarily Down — Diego Cerezo</title>
-  <link rel="icon" href="/portfolio_logo.svg" type="image/svg+xml">
-  <style>
-    :root { --blue: #2F45E0; --red: #E8343F; --green: #8FD16A; --bg: #FFFFFF; }
-    html, body { height: 100%; margin: 0; }
-    body {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 24px; padding: 24px; box-sizing: border-box;
-      background: var(--bg); color: var(--blue);
-      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      text-align: center;
-    }
-    svg { width: min(520px, 100%); height: auto; shape-rendering: crispEdges; }
-    h1 { font-size: 16px; font-weight: 500; margin: 0; }
-    h1 { font-size: 20px; }
-    p { font-size: 13px; margin: 8px 0 0; color: var(--red); }
-    p.bio { font-size: 14px; line-height: 1.6; margin-top: 12px; color: var(--blue); }
-    p.bio b { font-weight: 600; }
-    nav { display: flex; gap: 20px; justify-content: center; margin-top: 20px; font-size: 13px; }
-    nav a { color: var(--blue); text-decoration: none; border-bottom: 2px solid var(--red); padding-bottom: 2px; }
-    nav a:hover { color: var(--red); }
-
-    /* animations */
-    .cursor { animation: blink 1s steps(1) infinite; }
-    .line { transform-box: fill-box; transform-origin: left; animation: type 4s steps(8) infinite; }
-    .line.l2 { animation-delay: .6s; }
-    .line.l3 { animation-delay: 1.2s; }
-    .head { animation: bob 3s ease-in-out infinite; }
-    .arm { animation: tap .35s steps(2) infinite; }
-    .steam path { animation: steam 2.4s ease-in-out infinite; opacity: 0; }
-    .steam path:nth-child(2) { animation-delay: 1.2s; }
-    .lamp-light { animation: glow 3s ease-in-out infinite; }
-    .bot-eye { animation: blink 3s steps(1) infinite; }
-
-    @keyframes blink { 50% { opacity: 0; } }
-    @keyframes type { 0% { transform: scaleX(0); } 70%, 100% { transform: scaleX(1); } }
-    @keyframes bob { 50% { transform: translateY(1px); } }
-    @keyframes tap { 50% { transform: translateY(1.5px); } }
-    @keyframes steam {
-      0% { opacity: 0; transform: translateY(4px); }
-      40% { opacity: 1; }
-      100% { opacity: 0; transform: translateY(-8px); }
-    }
-    @keyframes glow { 50% { opacity: .45; } }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; }
-    }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="stylesheet" href="assets/gate.css">
+<script src="assets/gate.js"></script>
+<title>Diego Cerezo · Product Designer</title>
+<meta name="description" content="Diego Cerezo is a product designer in Atlanta who cares more about why things work than how they look, from research and flows to shipped code.">
+<meta property="og:title" content="Diego Cerezo · Product Designer">
+<meta property="og:description" content="Product designer in Atlanta, from research and flows to shipped code.">
+<meta property="og:image" content="https://diegocerezo.live/og-image.png">
+<meta property="og:url" content="https://diegocerezo.live/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="portfolio_logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Shippori+Mincho+B1:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-  <svg viewBox="0 0 412 290" role="img" aria-label="Illustration of someone working at a desk">
-    <defs>
-      <pattern id="dither" width="3" height="3" patternUnits="userSpaceOnUse">
-        <rect width="3" height="3" fill="#fff"/>
-        <rect width="1.5" height="1.5" fill="#2F45E0"/>
-        <rect x="1.5" y="1.5" width="1.5" height="1.5" fill="#2F45E0"/>
-      </pattern>
-      <pattern id="ditherGreen" width="3" height="3" patternUnits="userSpaceOnUse">
-        <rect width="3" height="3" fill="#fff"/>
-        <rect width="1.5" height="1.5" fill="#8FD16A"/>
-        <rect x="1.5" y="1.5" width="1.5" height="1.5" fill="#8FD16A"/>
-      </pattern>
-    </defs>
+<a class="skip" href="#main">Skip to content</a>
 
-    <g fill="none" stroke="#2F45E0" stroke-width="2">
-      <!-- floor -->
-      <line x1="0" y1="222" x2="412" y2="222"/>
+<div class="intro" aria-hidden="true">
+  <div class="intro__name">Diego Cerezo</div>
+  <div class="intro__role">product designer</div>
+</div>
 
-      <!-- wall cabinet grid -->
-      <rect x="170" y="14" width="205" height="52"/>
-      <path d="M170 31H375M170 48H375M196 14V66M222 14V66M248 14V66M274 14V66M300 14V66M326 14V66M352 14V66"/>
-      <!-- shelf -->
-      <rect x="80" y="66" width="298" height="8" fill="#fff"/>
-      <line x1="84" y1="76" x2="376" y2="76" stroke="#E8343F"/>
+<header class="mark">
+  <a href="index.html" aria-label="Diego Cerezo, home"><img src="portfolio_logo_dark.svg" alt="" width="26" height="26"></a>
+</header>
 
-      <!-- books -->
-      <g stroke="#E8343F">
-        <rect x="92" y="40" width="9" height="26" fill="#E8343F"/>
-        <rect x="102" y="40" width="9" height="26" fill="#fff"/>
-        <rect x="112" y="40" width="9" height="26" fill="#E8343F"/>
-      </g>
-      <path d="M92 40H121" stroke="#2F45E0"/>
+<main id="main">
+  <section class="hello col">
+    <h1 class="reveal">I'm Diego Cerezo</h1>
+    <p class="hello__lede reveal" style="--delay:.06s">A product designer who cares more about why things work than how they look, from research and flows all the way to shipped code.</p>
+    <div class="hello__chips reveal" style="--delay:.12s">
+      <span class="chip-group">Currently designing <span class="chip">@ American Express</span></span>
+    </div>
+  </section>
 
-      <!-- lamp -->
-      <g stroke="#8FD16A" stroke-dasharray="2 2">
-        <path d="M132 118V76M132 76L144 58"/>
-      </g>
-      <path d="M136 52L150 52L154 62L140 64Z" fill="url(#ditherGreen)" stroke="#8FD16A"/>
-      <path class="lamp-light" d="M142 66L128 104M150 64L160 100" stroke="#8FD16A" stroke-dasharray="1 4"/>
+  <section class="work wide" id="work" aria-labelledby="work-h">
+    <h2 class="work__h" id="work-h">Selected Work <span>(5)</span></h2>
+    <div class="projects">
+      <div class="project project--soon reveal" aria-label="American Express, case study coming soon">
+        <div class="project__media project__media--brand"><img src="img/amex-logo.webp" alt="American Express logo" width="1866" height="509"></div>
+        <div class="project__row">
+          <div><h3>American Express</h3><p>Product design across the mobile app and website. Case study coming soon.</p></div>
+          <ul class="chips"><li class="chip">Current role</li><li class="chip">Coming soon</li></ul>
+        </div>
+      </div>
+      <a class="project reveal" href="CrewGalley_CaseStudy.html">
+        <div class="project__media"><img src="img/cg-hero-banner.webp" alt="CrewGalley app screens: home, galley map, issue reporting and inventory"></div>
+        <div class="project__row">
+          <div><h3>CrewGalley: galley management for cabin crew</h3><p>Interactive galley maps and real-time inventory that replace paper checklists. Designed, built and shipped solo.</p></div>
+          <ul class="chips"><li class="chip">Live on the App Store</li><li class="chip">iOS</li></ul>
+        </div>
+      </a>
+      <a class="project reveal" href="HireFlow_CaseStudy.html">
+        <div class="project__media"><img src="img/hireflow-cover.webp" alt="HireFlow dashboard" loading="lazy"></div>
+        <div class="project__row">
+          <div><h3>HireFlow</h3><p>One place for job seekers to track applications, manage documents and spot patterns in their search.</p></div>
+          <ul class="chips"><li class="chip">75% felt more organized</li><li class="chip">SaaS</li></ul>
+        </div>
+      </a>
+      <a class="project reveal" href="BRTR_CaseStudy.html">
+        <div class="project__media"><img src="img/brtr-hero-banner.webp" alt="BRTR bartering app screens" loading="lazy"></div>
+        <div class="project__row">
+          <div><h3>BRTR</h3><p>Safer bartering through ID verification, ratings, reviews, and chat and video.</p></div>
+          <ul class="chips"><li class="chip">89% feel safer</li><li class="chip">Team of 4</li></ul>
+        </div>
+      </a>
+      <a class="project reveal" href="Venmo_CaseStudy.html">
+        <div class="project__media"><img src="img/venmo-card-cover.webp" alt="Venmo shared expenses redesign" loading="lazy"></div>
+        <div class="project__row">
+          <div><h3>Venmo, for shared expenses</h3><p>Group payment tools built into Venmo, so splitting costs doesn't need a second app.</p></div>
+          <ul class="chips"><li class="chip">32% faster settlement</li><li class="chip">Concept</li></ul>
+        </div>
+      </a>
+    </div>
+  </section>
 
-      <!-- monitor -->
-      <rect x="186" y="64" width="104" height="58" fill="#fff"/>
-      <rect x="192" y="70" width="92" height="46"/>
-      <rect x="270" y="72" width="12" height="42" fill="#fff" stroke="#E8343F" stroke-width="1"/>
-      <rect x="272" y="74" width="8" height="8" fill="#E8343F" stroke="none"/>
-      <g stroke="none">
-        <rect class="line" x="198" y="78" width="40" height="3" fill="#8FD16A"/>
-        <rect class="line l2" x="198" y="88" width="56" height="3" fill="#E8343F"/>
-        <rect class="line l3" x="198" y="98" width="32" height="3" fill="#2F45E0"/>
-        <rect class="cursor" x="258" y="96" width="3" height="7" fill="#E8343F"/>
-      </g>
-      <path d="M234 122V132M220 134H250"/>
+  <section class="more col reveal">
+    <a class="more__link" href="about.html">
+      <span>
+        <strong>Art school, graphic design, UX, then code.</strong>
+        <span>More about me, 25 countries and counting</span>
+      </span>
+      <svg width="18" height="18" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4 3.5h4.5V8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </section>
+</main>
 
-      <!-- small computer (left) -->
-      <rect x="104" y="102" width="46" height="36" fill="#fff"/>
-      <rect x="109" y="107" width="36" height="24" fill="#2F45E0"/>
-      <rect x="114" y="112" width="20" height="10" fill="#fff" stroke="none"/>
-      <path d="M118 138V146M110 148H134"/>
-
-      <!-- desk top -->
-      <path d="M100 128H360L346 182H48Z" fill="#fff"/>
-      <line x1="48" y1="186" x2="346" y2="186" stroke="#E8343F" stroke-width="3"/>
-      <!-- legs -->
-      <path d="M98 188V248M106 188V248" />
-      <line x1="102" y1="190" x2="102" y2="248" stroke="#E8343F"/>
-      <path d="M86 250H112"/>
-      <path d="M296 188V248M304 188V248"/>
-      <line x1="300" y1="190" x2="300" y2="248" stroke="#E8343F"/>
-      <path d="M284 250H320"/>
-
-      <!-- mouse pad + mouse -->
-      <path d="M204 146H280L272 166H194Z" fill="#fff"/>
-      <ellipse cx="238" cy="154" rx="6" ry="4" fill="#fff"/>
-
-      <!-- mug -->
-      <rect x="96" y="154" width="14" height="14" fill="#fff"/>
-      <path d="M110 157H114V164H110"/>
-      <path d="M100 160l3 3 3-3-1.5-1.5-1.5 1.5-1.5-1.5z" fill="#E8343F" stroke="#E8343F" stroke-width="1"/>
-      <path d="M92 170H114" />
-      <g class="steam" stroke="#E8343F" stroke-width="1.5">
-        <path d="M100 148q-2-3 0-6"/>
-        <path d="M106 148q2-3 0-6"/>
-      </g>
-
-      <!-- little bot + device -->
-      <circle cx="290" cy="134" r="7" fill="#fff"/>
-      <g class="bot-eye" stroke="none" fill="#E8343F">
-        <rect x="286" y="132" width="2" height="2"/>
-        <rect x="292" y="132" width="2" height="2"/>
-      </g>
-      <rect x="312" y="118" width="24" height="16" rx="3" fill="#fff"/>
-      <rect x="318" y="112" width="12" height="6" fill="#fff"/>
-
-      <!-- chair -->
-      <path d="M180 232V252M160 262L180 252L200 262M168 268L180 252L192 268" />
-      <circle cx="160" cy="263" r="2" fill="#fff"/>
-      <circle cx="200" cy="263" r="2" fill="#fff"/>
-      <circle cx="168" cy="269" r="2" fill="#fff"/>
-      <circle cx="192" cy="269" r="2" fill="#fff"/>
-
-      <!-- person -->
-      <!-- legs -->
-      <path d="M200 206L214 220V240M212 206L226 222V240" fill="#fff"/>
-      <rect x="208" y="238" width="14" height="6" fill="#fff"/>
-      <!-- body / back -->
-      <path d="M160 128H206L214 200L220 232H146L154 200Z" fill="url(#dither)"/>
-      <path d="M183 130V230" stroke="#fff" stroke-width="1.5"/>
-      <!-- arm typing -->
-      <g class="arm">
-        <path d="M206 136L220 150L232 152" stroke-width="5" stroke="#2F45E0"/>
-        <rect x="230" y="148" width="8" height="6" fill="#8FD16A" stroke="#2F45E0" stroke-width="1"/>
-      </g>
-      <!-- head -->
-      <g class="head">
-        <rect x="166" y="90" width="28" height="36" rx="12" fill="url(#ditherGreen)" stroke="#8FD16A"/>
-        <rect x="166" y="94" width="28" height="12" rx="6" fill="#8FD16A" stroke="#8FD16A"/>
-      </g>
-    </g>
-  </svg>
-
-  <div>
-    <h1>hi, i'm diego cerezo.</h1>
-    <p class="bio">product designer &amp; illustrator from atlanta,<br>currently creating experiences for <b>american express</b>.</p>
-    <p>my portfolio is getting some love right now — back soon :)</p>
-    <nav>
-      <a href="mailto:diegotcerezo@gmail.com">email</a>
-      <a href="https://www.linkedin.com/in/diego-cerezo-02049b206/" target="_blank" rel="noopener noreferrer">linkedin</a>
-    </nav>
+<footer class="site-footer" id="contact">
+  <div class="col">
+    <div class="site-footer__grid">
+      <div>
+        <h2>Let's get connected</h2>
+        <p>Have something in the works? I'd love to hear about it.</p>
+      </div>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/diego-cerezo-02049b206/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://cal.com/diego-cerezo-fh9v2v/30min" target="_blank" rel="noopener">Book a call</a></li>
+        <li><button class="copy-email" type="button" data-copy="diegotcerezo@gmail.com">Copy email</button></li>
+      </ul>
+      <ul>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="https://drive.google.com/file/d/108-bYvF4tCYD6BNVcP0ultki-DhZj5DG/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__base"><span>© Diego Cerezo · <span data-year>2026</span></span><span>diegotcerezo@gmail.com · Atlanta, GA</span></div>
   </div>
+</footer>
+
+<nav class="pill-nav" aria-label="Main">
+  <a href="index.html" aria-current="page">Work</a>
+  <a href="about.html">About</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<script src="assets/site.js" defer></script>
+<script>
+{
+  // Intro: name on white, then the page, once per visit
+  const intro = document.querySelector('.intro');
+  let seen = false;
+  try { seen = sessionStorage.getItem('intro') === '1'; sessionStorage.setItem('intro', '1'); } catch (e) {}
+  if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) intro.remove();
+  else setTimeout(() => { intro.classList.add('is-out'); setTimeout(() => intro.remove(), 900); }, 1300);
+
+}
+</script>
 </body>
 </html>

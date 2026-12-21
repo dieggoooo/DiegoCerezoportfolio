@@ -1,0 +1,40 @@
+// Shared behaviour for every page.
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduced) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('is-visible'));
+  }
+
+  // Pill nav hides while scrolling down, comes back on scroll up
+  const nav = document.querySelector('.pill-nav');
+  if (nav) {
+    let last = scrollY;
+    addEventListener('scroll', () => {
+      const y = scrollY;
+      nav.classList.toggle('is-hidden', y > last && y > 240);
+      last = y;
+    }, { passive: true });
+  }
+
+  // Copy email buttons
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const label = btn.textContent;
+      try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Copied'; }
+      catch { btn.textContent = btn.dataset.copy; }
+      setTimeout(() => { btn.textContent = label; }, 1600);
+    });
+  });
+})();

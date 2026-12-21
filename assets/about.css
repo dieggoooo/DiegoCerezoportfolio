@@ -1,0 +1,61 @@
+/* About page. Loaded after site.css. */
+
+.a-hello { padding-top: 72px; }
+.a-photo { margin: 0 0 32px; width: 180px; }
+.a-photo img { width: 100%; height: auto; border-radius: var(--r-md); }
+.a-hello h1 { font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 0 0 14px; }
+.a-lede { font-size: 25px; line-height: 1.5; letter-spacing: -0.015em; color: var(--ink-soft); margin: 0 0 20px; text-wrap: pretty; }
+.a-lede .ink { color: var(--ink); }
+
+.a-block { padding-top: 104px; }
+.a-h { font-size: 19px; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.a-body { font-size: 17px; line-height: 1.7; margin: 0 0 20px; max-width: 62ch; }
+
+.path { list-style: none; margin: 0; padding: 0; }
+.path li { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.path__n { font-weight: 500; }
+.path p { margin: 0; color: var(--ink-soft); line-height: 1.65; }
+
+.a-chips { margin: 4px 0 36px; }
+.reel { margin-top: 8px; }
+.reel__track {
+  --edge: max(var(--gutter), calc((100vw - var(--col)) / 2));
+  display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 4px var(--edge) 8px; scroll-padding-inline: var(--edge);
+  scrollbar-width: none; outline-offset: -4px;
+}
+.reel__track::-webkit-scrollbar { display: none; }
+.reel__item {
+  flex: none; height: 520px; padding: 0; border: 0; cursor: zoom-in;
+  background: var(--surface); overflow: hidden; scroll-snap-align: start; border-radius: var(--r-lg);
+}
+.reel__item img { width: 100%; height: 100%; object-fit: contain; transition: transform .9s var(--ease); }
+.reel__item:hover img { transform: scale(1.02); }
+.reel__nav { display: flex; gap: 8px; margin-top: 16px; }
+.reel__nav button {
+  width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--surface); color: var(--ink); font: 500 17px var(--sans);
+  transition: background-color .2s;
+}
+.reel__nav button:hover { background: var(--surface-2); }
+
+.regions, .favs { margin: 12px 0 0; display: grid; gap: 0; }
+.regions > div, .favs > div { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.regions dt, .favs dt { color: var(--ink-faint); }
+.regions dd, .favs dd { margin: 0; line-height: 1.6; }
+
+.lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1400px); max-height: 92vh; overflow: visible; }
+.lightbox::backdrop { background: rgba(255,255,255,0.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.lightbox img { max-width: 100%; max-height: calc(92vh - 64px); margin: 0 auto; border-radius: var(--r-lg); }
+.lightbox__bar { display: flex; align-items: center; justify-content: center; gap: 10px; padding-top: 14px; color: var(--ink-soft); font-size: 15px; }
+.lightbox__bar span { min-width: 52px; text-align: center; }
+.lightbox__bar button { font: 500 15px var(--sans); color: #fff; background: var(--pill); border: 0; border-radius: var(--r-pill); padding: 8px 16px; cursor: pointer; }
+
+@media (max-width: 720px) {
+  .a-hello { padding-top: 48px; }
+  .a-lede { font-size: 21px; }
+  .a-block { padding-top: 80px; }
+  .path li, .regions > div, .favs > div { grid-template-columns: 1fr; gap: 4px; }
+  .reel__item { height: 380px; }
+  .reel__track { gap: 10px; }
+}
