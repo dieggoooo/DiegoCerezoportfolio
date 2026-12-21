@@ -2,7 +2,7 @@
 // This is a client-side lock: it keeps casual visitors out, but it is not
 // real security. For that, also turn on Vercel's password protection.
 (() => {
-  const HASH = '47f54c717b8db57bc3b37f74e54d3df0240f4252625ba702ff446b0b7f4973cf';
+  const HASH = 'a92d706e7d264bfa352302576ced5e9369e11654b6c4a286115100ad11e2aa2e';
   const KEY = 'dc-unlocked';
   const root = document.documentElement;
 
