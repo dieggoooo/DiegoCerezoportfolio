@@ -109,7 +109,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 /* Primary (display) font: names, headlines, titles. Body stays Geist. */
-.hello h1, .hello__lede, .work__h, .project__row h3, .intro__name,
+.hello h1, .work__h, .project__row h3, .intro__name,
 .case-hero h1, .cs-section__title, .next-case__row strong, .big-quote blockquote, .pullquote blockquote,
 .stat__num, .research-stat .pct, .impact-card .num, .result-card .pct,
 .a-hello h1, .a-lede, .a-h,
