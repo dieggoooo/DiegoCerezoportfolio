@@ -63,7 +63,7 @@
         <form class="gate__form" novalidate>
           <label class="gate__p" for="gate-pw">If you would like to explore my case studies, please enter the password.</label>
           <div class="gate__field">
-            <input id="gate-pw" type="password" autocomplete="current-password" placeholder="Password" required>
+            <input id="gate-pw" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Password" required>
             <button type="submit" aria-label="Unlock">→</button>
           </div>
           <p class="gate__error" aria-live="polite"></p>
@@ -75,9 +75,35 @@
     const input = gate.querySelector('input');
     const err = gate.querySelector('.gate__error');
     setTimeout(() => input.focus({ preventScroll: true }), 50);
+
+    // Show each typed letter for a moment, then turn it into a bullet
+    // (like a phone keyboard). The real password lives in `real`.
+    const DOT = '\u2022';
+    let real = '', shown = '', timer;
+    const show = (v, caret) => { shown = input.value = v; input.setSelectionRange(caret, caret); };
+    const mask = () => show(DOT.repeat(real.length), input.selectionStart);
+    input.addEventListener('input', () => {
+      const next = input.value;
+      // Find what changed: keep the matching start and end, swap the middle
+      let a = 0;
+      while (a < shown.length && a < next.length && shown[a] === next[a]) a++;
+      let b = 0;
+      while (b < shown.length - a && b < next.length - a && shown[shown.length - 1 - b] === next[next.length - 1 - b]) b++;
+      const added = next.slice(a, next.length - b);
+      real = real.slice(0, a) + added + real.slice(shown.length - b);
+      clearTimeout(timer);
+      const caret = a + added.length;
+      if (added.length === 1) {
+        show(DOT.repeat(a) + added + DOT.repeat(real.length - caret), caret);
+        timer = setTimeout(mask, 900);
+      } else {
+        show(DOT.repeat(real.length), caret);
+      }
+    });
+    input.addEventListener('blur', () => { clearTimeout(timer); shown = input.value = DOT.repeat(real.length); });
     form.addEventListener('submit', e => {
       e.preventDefault();
-      if (sha256(input.value) === HASH) {
+      if (sha256(real) === HASH) {
         save();
         gate.classList.add('is-out');
         root.classList.remove('is-locked');
