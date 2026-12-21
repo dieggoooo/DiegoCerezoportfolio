@@ -80,6 +80,7 @@
 .case-video--solo { width: var(--big); margin: 56px calc(50% - var(--big) / 2); border-radius: var(--r-lg); display: flex; justify-content: center; }
 .case-video--solo video { height: min(820px, 88vh); width: auto; max-width: 100%; }
 @media (max-width: 720px) { .case-video--solo video { height: auto; width: 100%; } }
+.case-video--desktop video { aspect-ratio: 1800 / 1240; width: 100%; height: auto; max-width: none; }
 
 /* Quiet card family */
 .stat, .persp, .feat, .decision, .outcome, .pain, .research-stat,
