@@ -87,12 +87,6 @@
       </div>
     </div>
 
-    <figure class="case-video case-video--solo reveal">
-      <video autoplay muted loop playsinline preload="metadata" width="840" height="1200" poster="img/cg-flow-03-galley-to-inventory-poster.webp" aria-label="Switching from a galley layout to the post-flight inventory, with stock level bars filling in">
-        <source src="video/cg-flow-03-galley-to-inventory.webm" type="video/webm">
-        <source src="video/cg-flow-03-galley-to-inventory.mp4" type="video/mp4">
-      </video>
-    </figure>
   </section>
 
   <!-- ═══════════ RESEARCH ═══════════ -->
@@ -123,6 +117,17 @@
       </div>
     </div>
 
+    <div class="cs-section__body reveal">
+      <p>That finding set the app's first move. Crew load their flight on the home screen, and <strong>one tap on Map turns that data into a layout of the actual aircraft</strong>, with every galley where they'd expect to find it.</p>
+    </div>
+
+    <figure class="case-video case-video--solo reveal">
+      <video autoplay muted loop playsinline preload="metadata" width="840" height="1200" poster="img/cg-flow-01-home-to-galley-map-poster.webp" aria-label="Tapping Map on the CrewGalley home screen to open the aircraft galley map">
+        <source src="video/cg-flow-01-home-to-galley-map.webm" type="video/webm">
+        <source src="video/cg-flow-01-home-to-galley-map.mp4" type="video/mp4">
+      </video>
+    </figure>
+
   </section>
 
   <!-- ═══════════ PROCESS ═══════════ -->
@@ -133,12 +138,6 @@
       <p>I followed a full design process: research, IA, wireframes, high-fidelity design, build, and ship. Because I was both designer and developer, I could iterate on design and code simultaneously, testing real interactions on device rather than relying on static prototypes.</p>
     </div>
 
-    <figure class="case-video case-video--solo reveal">
-      <video autoplay muted loop playsinline preload="metadata" width="840" height="1200" poster="img/cg-flow-01-home-to-galley-map-poster.webp" aria-label="Tapping Map on the CrewGalley home screen to open the aircraft galley map">
-        <source src="video/cg-flow-01-home-to-galley-map.webm" type="video/webm">
-        <source src="video/cg-flow-01-home-to-galley-map.mp4" type="video/mp4">
-      </video>
-    </figure>
 
     <div class="process reveal">
       <div class="process__step"><span>User Interviews</span></div>
@@ -147,6 +146,17 @@
       <div class="process__step"><span>High-Fidelity UI</span></div>
       <div class="process__step"><span>Build & Ship</span></div>
     </div>
+
+    <div class="cs-section__body reveal">
+      <p>Building the UI myself meant motion could do real work instead of being decoration. When crew switch to post-flight inventory, <strong>the stock bars fill in as the screen loads</strong>, so the eye goes straight to which items are running low before reading a single number.</p>
+    </div>
+
+    <figure class="case-video case-video--solo reveal">
+      <video autoplay muted loop playsinline preload="metadata" width="840" height="1200" poster="img/cg-flow-03-galley-to-inventory-poster.webp" aria-label="Switching from a galley layout to the post-flight inventory, with stock level bars filling in">
+        <source src="video/cg-flow-03-galley-to-inventory.webm" type="video/webm">
+        <source src="video/cg-flow-03-galley-to-inventory.mp4" type="video/mp4">
+      </video>
+    </figure>
 
   </section>
 
@@ -196,6 +206,7 @@
     <div class="decision reveal">
       <h4>Designing for offline-first</h4>
       <p>The biggest challenge wasn't visual design. It was building for environments with zero connectivity. At 40,000 feet, there's no reliable internet. The app needed to function fully offline, queue changes locally, and sync gracefully when connectivity returned. This shaped every architectural decision: local state management, optimistic UI updates, and conflict resolution when offline edits collide with server state.</p>
+      <p>You can see it in the update flow. Crew open an item, adjust what was used at each position, and hit save. <strong>The confirmation appears instantly</strong>, whether or not there's a connection, and the change syncs once the aircraft is back on the ground.</p>
     </div>
 
     <figure class="case-video case-video--solo reveal">
@@ -205,9 +216,11 @@
       </video>
     </figure>
 
+
     <div class="decision reveal">
       <h4>Spatial UI over flat lists</h4>
       <p>Early wireframes used a traditional list-based inventory view. User interviews revealed that crew think spatially. "the cart in the forward left galley, top position." Switching to an interactive map as the primary navigation paradigm was a major design pivot that improved task completion speed dramatically.</p>
+      <p>On the map, tapping a galley <strong>slides in its storage layout</strong>: every box, oven, and cart position, color-coded by liquids, food, miscellaneous, and bar. The push transition keeps crew oriented, since they can see they've moved one level deeper into the same galley rather than to a new screen.</p>
     </div>
 
     <figure class="case-video case-video--solo reveal">
@@ -216,6 +229,7 @@
         <source src="video/cg-flow-02-galley-map-to-galley-detail.mp4" type="video/mp4">
       </video>
     </figure>
+
 
     <div class="decision reveal">
       <h4>Multi-tenant architecture from day one</h4>
