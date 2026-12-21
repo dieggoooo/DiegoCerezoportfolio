@@ -39,6 +39,7 @@
 /* More */
 .more { padding-top: 120px; }
 .more__link {
+  max-width: var(--col);
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
   padding: 26px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
 }
