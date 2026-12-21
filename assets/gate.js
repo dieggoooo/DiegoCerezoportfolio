@@ -69,7 +69,7 @@
           <p class="gate__error" aria-live="polite"></p>
         </form>
       </div>
-      <div class="gate__base"><span>Atlanta, GA</span><span>Portfolio · ${new Date().getFullYear()}</span></div>`;
+      <div class="gate__base"><span>Atlanta, GA (open to relocate)</span><span>Portfolio · ${new Date().getFullYear()}</span></div>`;
     document.body.prepend(gate);
     const form = gate.querySelector('form');
     const input = gate.querySelector('input');
