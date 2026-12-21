@@ -28,6 +28,17 @@
     }, { passive: true });
   }
 
+  // Looping videos: honour reduced motion, and only play while on screen
+  const vids = document.querySelectorAll('video[autoplay]');
+  if (reduced) {
+    vids.forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+  } else if ('IntersectionObserver' in window) {
+    const vio = new IntersectionObserver(entries => {
+      entries.forEach(en => { en.isIntersecting ? en.target.play().catch(() => {}) : en.target.pause(); });
+    }, { threshold: 0.2 });
+    vids.forEach(v => vio.observe(v));
+  }
+
   // Copy email buttons
   document.querySelectorAll('[data-copy]').forEach(btn => {
     btn.addEventListener('click', async () => {
