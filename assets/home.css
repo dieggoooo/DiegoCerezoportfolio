@@ -14,7 +14,7 @@
 /* Hello */
 .hello { padding-top: 88px; padding-bottom: 96px; }
 .hello h1 { font-size: 26px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; margin: 0 0 14px; }
-.hello__lede { font-size: 25px; line-height: 1.5; letter-spacing: -0.015em; color: var(--ink-soft); margin: 0 0 24px; max-width: 30ch; text-wrap: pretty; }
+.hello__lede { font-size: 22px; line-height: 1.5; letter-spacing: -0.015em; color: var(--ink-soft); margin: 0 0 24px; max-width: 30ch; text-wrap: pretty; }
 .hello__chips { display: flex; flex-wrap: wrap; gap: 10px 22px; }
 .hello__chips a.chip:hover { background: var(--surface-2); }
 
@@ -51,7 +51,7 @@
 @media (max-width: 720px) {
   .hello { padding-top: 56px; padding-bottom: 64px; }
   .hello h1 { font-size: 22px; }
-  .hello__lede { font-size: 21px; }
+  .hello__lede { font-size: 19px; }
   .work__h { font-size: 26px; }
   .projects { gap: 64px; }
   .project__row { flex-direction: column; gap: 12px; }

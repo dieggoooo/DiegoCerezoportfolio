@@ -4,7 +4,7 @@
 .a-photo { margin: 0 0 32px; width: 180px; }
 .a-photo img { width: 100%; height: auto; border-radius: var(--r-md); }
 .a-hello h1 { font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 0 0 14px; }
-.a-lede { font-size: 25px; line-height: 1.5; letter-spacing: -0.015em; color: var(--ink-soft); margin: 0 0 20px; text-wrap: pretty; }
+.a-lede { font-size: 22px; line-height: 1.5; letter-spacing: -0.015em; color: var(--ink-soft); margin: 0 0 20px; text-wrap: pretty; }
 .a-lede .ink { color: var(--ink); }
 
 .a-block { padding-top: 104px; }
@@ -53,7 +53,7 @@
 
 @media (max-width: 720px) {
   .a-hello { padding-top: 48px; }
-  .a-lede { font-size: 21px; }
+  .a-lede { font-size: 19px; }
   .a-block { padding-top: 80px; }
   .path li, .regions > div, .favs > div { grid-template-columns: 1fr; gap: 4px; }
   .reel__item { height: 380px; }
